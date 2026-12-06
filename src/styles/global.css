@@ -88,7 +88,14 @@ ul { margin: 0; padding: 0; list-style: none; }
 .shape-small-diagonal { right: 0; bottom: 0; width: 6rem; height: 5rem; background: var(--accent); clip-path: polygon(100% 0, 100% 100%, 0 100%); opacity: .12; }
 .section-label { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; margin-bottom: var(--space-4); }
 .section-label h2 { color: var(--text); font-size: 1rem; font-weight: 600; letter-spacing: -.02em; }
-.project-row, .experience-row { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 1rem; padding-block: var(--space-3); border-top: 1px solid var(--rule); }
+.project-row, .experience-row { position: relative; display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 1rem; padding-block: var(--space-3); border-top: 1px solid var(--rule); }
+.project-row::after, .experience-row::after { content: ''; position: absolute; right: 1rem; top: 50%; width: 2.5rem; height: 2.5rem; background: var(--accent); opacity: .11; transform: translateY(-50%); }
+.project-row::after { border-radius: 50%; }
+.project-row:nth-child(2n)::after { width: 3.5rem; height: 1.75rem; border-radius: 999px 999px 0 0; }
+.project-row:nth-child(3n)::after { width: 2rem; height: 2rem; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.experience-row::after { width: 3rem; height: 1.5rem; border-radius: 999px 999px 0 0; opacity: .08; }
+.experience-row:nth-child(2n)::after { width: 1.5rem; height: 1.5rem; border-radius: 50%; }
+.experience-row:nth-child(3n)::after { width: 2.5rem; height: 2.5rem; clip-path: polygon(0 0, 100% 0, 100% 100%); }
 .project-row .index { color: var(--muted); font-variant-numeric: tabular-nums; }
 .project-body { max-width: 54rem; }
 .project-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem 1rem; }
@@ -123,6 +130,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .shape-small-semicircle { right: 1rem; bottom: 2rem; width: 4rem; height: 2rem; }
   .shape-small-chevron { right: 1rem; top: 2rem; }
   .project-row, .experience-row { grid-template-columns: 2rem minmax(0, 1fr); }
+  .project-row::after, .experience-row::after { right: -.5rem; opacity: .07; }
   .skill-groups { grid-template-columns: 1fr 1fr; gap: var(--space-3); }
   .site-footer { flex-direction: column; }
 }
