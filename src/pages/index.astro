@@ -1,0 +1,11 @@
+---
+const language = `<script>const preferred=localStorage.getItem('i18nextLng')||navigator.language||'en';location.replace(preferred.toLowerCase().startsWith('pt')?'/pt':'/en')</script>`;
+---
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><meta name="robots" content="index, follow" /><title>Auri Gabriel — Software Engineer</title></head>
+  <body>
+    <main style="font-family: sans-serif; padding: 2rem"><p>Choose a language / Escolha um idioma</p><p><a href="/en">English</a> · <a href="/pt">Português</a></p></main>
+    <Fragment set:html={language} />
+  </body>
+</html>

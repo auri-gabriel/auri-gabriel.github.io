@@ -1,0 +1,93 @@
+---
+import LocalizedLayout from '../../layouts/LocalizedLayout.astro';
+import { getContent, getSkills, isLocale, locales, type Locale } from '../../data/content';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { lang: locale } }));
+}
+
+const requestedLocale = Astro.params.lang ?? 'en';
+const locale: Locale = isLocale(requestedLocale) ? requestedLocale : 'en';
+const copy = getContent(locale);
+const skillItems = getSkills(locale);
+const text = locale === 'en'
+  ? { work: 'Selected work', experience: 'Experience', skills: 'Practice', links: 'Links', open: 'Open project', current: 'Current' }
+  : { work: 'Projetos selecionados', experience: 'Experiência', skills: 'Prática', links: 'Links', open: 'Abrir projeto', current: 'Atual' };
+---
+<LocalizedLayout locale={locale}>
+  <header class="site-header page-shell">
+    <a class="wordmark" href={`/${locale}`} aria-label={locale === 'en' ? 'Auri Gabriel home' : 'Página inicial de Auri Gabriel'}>AG<span aria-hidden="true">.</span></a>
+    <nav class="header-nav" aria-label={locale === 'en' ? 'Primary navigation' : 'Navegação principal'}>
+      <a href="#work">{text.work}</a>
+      <a href="#experience">{text.experience}</a>
+      <a href="#practice">{text.skills}</a>
+      <a href={locale === 'en' ? '/pt' : '/en'} lang={locale === 'en' ? 'pt' : 'en'}>{locale === 'en' ? 'PT' : 'EN'}</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="intro page-shell" aria-labelledby="intro-title">
+      <div class="intro-art" aria-hidden="true">
+        <img class="shape-svg shape-svg-disc" src="/assets/abstract-shapes/Elements-geometric-shape-circle-half.svg" alt="" />
+        <img class="shape-svg shape-svg-wave" src="/assets/abstract-shapes/Elements-geometric-line-nature-wave.svg" alt="" />
+        <img class="shape-svg shape-svg-grid" src="/assets/abstract-shapes/Elements-geometric-pattern-line-vertical-color.svg" alt="" />
+        <img class="shape-svg shape-svg-diagonal" src="/assets/abstract-shapes/Elements-geometric-shape-triangle-up.svg" alt="" />
+      </div>
+      <p class="eyebrow">{copy.hero.greeting}</p>
+      <h1 id="intro-title">{copy.hero.tagline}</h1>
+      <div class="intro-grid">
+        <p class="intro-lede">{copy.hero.description}. {locale === 'en' ? 'I build and maintain software where commerce, systems, and people meet.' : 'Construo e mantenho software onde comércio, sistemas e pessoas se encontram.'}</p>
+        <div class="intro-links" aria-label={text.links}>
+          <a href="https://github.com/auri-gabriel">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://linkedin.com/in/auri-gabriel">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="https://mastodon.social/@auri_gabriel">Mastodon <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section page-shell" aria-labelledby="work-title">
+      <div class="section-art section-art-work" aria-hidden="true"><img class="shape-svg shape-svg-pattern" src="/assets/abstract-shapes/Elements-geometric-shape-circle-point.svg" alt="" /><img class="shape-svg shape-svg-small-grid" src="/assets/abstract-shapes/Elements-geometric-shape-abstract-explode.svg" alt="" /></div>
+      <div class="section-label"><span>01</span><h2 id="work-title">{text.work}</h2></div>
+      <div class="project-list">
+        {copy.projects.items.map((project, index) => (
+          <article class:list={['project-row', project.title === 'FitMe Backend' && 'project-row-fitme']}>
+            <p class="index">{String(index + 1).padStart(2, '0')}</p>
+            <div class="project-body">
+              <div class="project-heading"><h3>{project.title}</h3>{project.isLearningProject && <span class="status">{locale === 'en' ? 'Learning project' : 'Projeto de aprendizado'}</span>}</div>
+              <p>{project.description}</p>
+              <p class="project-meta">{project.technologies.join(' · ')}</p>
+              <div class="project-links">
+                {project.githubUrl && <a href={project.githubUrl}>{locale === 'en' ? 'GitHub' : 'GitHub'} <span aria-hidden="true">↗</span></a>}
+                {project.liveUrl && <a href={project.liveUrl}>{text.open} <span aria-hidden="true">↗</span></a>}
+              </div>
+            </div>
+            {project.title === 'FitMe Backend' && <img class="project-shape" src="/assets/abstract-shapes/Elements-geometric-shape-line-worm.svg" alt="" aria-hidden="true" />}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="experience" class="section page-shell" aria-labelledby="experience-title">
+      <div class="section-art section-art-experience" aria-hidden="true"><img class="shape-svg shape-svg-semicircle" src="/assets/abstract-shapes/Elements-geometric-shape-abstract-half-moon.svg" alt="" /><img class="shape-svg shape-svg-small-disc" src="/assets/abstract-shapes/Elements-geometric-shape-star-sparkle-wink.svg" alt="" /></div>
+      <div class="section-label"><span>02</span><h2 id="experience-title">{text.experience}</h2></div>
+      <div class="experience-list">
+        {copy.experience.jobs.map((job) => (
+          <article class="experience-row">
+            <p class="experience-date">{job.duration}</p>
+            <div><h3>{job.title}</h3><p class="company">{job.company}</p><p>{job.summary}</p></div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="practice" class="section page-shell" aria-labelledby="practice-title">
+      <div class="section-art section-art-practice" aria-hidden="true"><img class="shape-svg shape-svg-small-wave" src="/assets/abstract-shapes/Elements-geometric-line-curly.svg" alt="" /><img class="shape-svg shape-svg-small-diagonal" src="/assets/abstract-shapes/Elements-geometric-shape-triangle-diamond.svg" alt="" /></div>
+      <div class="section-label"><span>03</span><h2 id="practice-title">{text.skills}</h2></div>
+      <div class="skill-groups">
+        {Array.from(new Map(skillItems.map((skill) => [skill.categoryKey, skill.category])).entries()).map(([categoryKey, category]) => (
+          <div class="skill-group"><h3>{category}</h3><ul>{skillItems.filter((skill) => skill.categoryKey === categoryKey).map((skill) => <li>{skill.name}</li>)}</ul></div>
+        ))}
+      </div>
+    </section>
+  </main>
+</LocalizedLayout>
