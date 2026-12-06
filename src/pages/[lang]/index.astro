@@ -72,9 +72,7 @@ const text = locale === 'en'
         {copy.experience.jobs.map((job) => (
           <article class="experience-row">
             <p class="experience-date">{job.duration}</p>
-            <div><h3>{job.title}</h3><p class="company">{job.company}</p><p>{job.summary}</p>
-              {job.clients?.map((client) => <div class="client"><p class="project-meta">{copy.experience.clientsLabel} {client.name} · {client.duration}</p><p>{client.summary}</p></div>)}
-            </div>
+            <div><h3>{job.title}</h3><p class="company">{job.company}</p><p>{job.summary}</p></div>
           </article>
         ))}
       </div>

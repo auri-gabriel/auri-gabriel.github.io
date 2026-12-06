@@ -18,29 +18,16 @@
         "title": "Work Experience",
         "jobs": [
             {
-                "title": "Salesforce Commerce Cloud Developer",
+                "title": "Junior Software Engineer",
                 "company": "Compass.uol",
                 "duration": "May 2024 - Present",
-                "summary": "Salesforce Commerce Cloud Developer at Compass.uol. Working with Salesforce B2C to create e-commerce platforms.",
-                "clients": [
-                    {
-                        "name": "Enterprise Mobility & Services Client",
-                        "duration": "May 2024 - Present",
-                        "summary": "Contributed to a seamless migration of e-commerce functionalities from a legacy VTEX platform to Salesforce Commerce Cloud B2C for a large mobility and services provider. Built and deployed partnership landing pages, connected partnership systems by developing API connections to validate client cards with external partners, and developed the new billing payment page with API integration and automated PDF document generation. Created reusable and dynamic components for the SFCC Page Designer, empowering non-technical users to efficiently build and customize storefront experiences."
-                    }
-                ]
+                "summary": "Developing and maintaining e-commerce solutions with Salesforce Commerce Cloud B2C, including front-end features, controllers, API integrations, and business rules. Contributed to a large-scale migration from VTEX to Salesforce Commerce Cloud B2C, built reusable Page Designer components, implemented partner-company card validation integrations, delivered sales pages, payment integrations, checkout flows, automated PDF generation through an API, and technical SEO improvements using HTML, JSON-LD, and structured data."
             },
             {
-                "title": "Teaching and Monitoring Scholarship in Curricular Component",
-                "company": "Universidade Federal do Pampa",
-                "duration": "May 2023 - Nov 2023",
-                "summary": "Part-time position at the GEIHC - Human-Computer Interaction Study Group. Participated in meetings, supported the development of Open Seminars, promoted group activities, conducted directed studies, led workshops, performed literature review, contributed to the creation of educational materials, submitted experience reports, and prepared activity reports."
-            },
-            {
-                "title": "Front-End Development Internship",
+                "title": "Software Engineering Intern",
                 "company": "Compass.uol",
-                "duration": "May 2023 - Oct 2023",
-                "summary": "Internship focused on Front-End Development (React) with a focus on AWS Cloud context at Compass.UOL. Responsibilities include enhancing skills in front-end development, working with technologies like React and AWS, and contributing to the creation of innovative applications."
+                "duration": "May 2023 - Nov 2023",
+                "summary": "Developed web applications with React, Vite, and Styled Components, gaining practical experience with AWS Cloud and collaborative software development."
             }
         ],
         "clientsLabel": "Clients:"
