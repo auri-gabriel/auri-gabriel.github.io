@@ -46,11 +46,11 @@ const text = locale === 'en'
     </section>
 
     <section id="work" class="section page-shell" aria-labelledby="work-title">
-      <div class="section-art section-art-work" aria-hidden="true"><img class="shape-svg shape-svg-pattern" src="/assets/abstract-shapes/Elements-geometric-pattern-square-line-color.svg" alt="" /><img class="shape-svg shape-svg-small-grid" src="/assets/abstract-shapes/Elements-geometric-pattern-line-horizontal-color.svg" alt="" /></div>
+      <div class="section-art section-art-work" aria-hidden="true"><img class="shape-svg shape-svg-pattern" src="/assets/abstract-shapes/Elements-geometric-shape-circle-point.svg" alt="" /><img class="shape-svg shape-svg-small-grid" src="/assets/abstract-shapes/Elements-geometric-shape-abstract-explode.svg" alt="" /></div>
       <div class="section-label"><span>01</span><h2 id="work-title">{text.work}</h2></div>
       <div class="project-list">
         {copy.projects.items.map((project, index) => (
-          <article class="project-row">
+          <article class:list={['project-row', project.title === 'FitMe Backend' && 'project-row-fitme']}>
             <p class="index">{String(index + 1).padStart(2, '0')}</p>
             <div class="project-body">
               <div class="project-heading"><h3>{project.title}</h3>{project.isLearningProject && <span class="status">{locale === 'en' ? 'Learning project' : 'Projeto de aprendizado'}</span>}</div>
@@ -61,13 +61,14 @@ const text = locale === 'en'
                 {project.liveUrl && <a href={project.liveUrl}>{text.open} <span aria-hidden="true">↗</span></a>}
               </div>
             </div>
+            {project.title === 'FitMe Backend' && <img class="project-shape" src="/assets/abstract-shapes/Elements-geometric-shape-square-frame.svg" alt="" aria-hidden="true" />}
           </article>
         ))}
       </div>
     </section>
 
     <section id="experience" class="section page-shell" aria-labelledby="experience-title">
-      <div class="section-art section-art-experience" aria-hidden="true"><img class="shape-svg shape-svg-semicircle" src="/assets/abstract-shapes/Elements-geometric-shape-abstract-half-moon.svg" alt="" /><img class="shape-svg shape-svg-small-disc" src="/assets/abstract-shapes/Elements-geometric-shape-circle-point.svg" alt="" /></div>
+      <div class="section-art section-art-experience" aria-hidden="true"><img class="shape-svg shape-svg-semicircle" src="/assets/abstract-shapes/Elements-geometric-shape-abstract-half-moon.svg" alt="" /><img class="shape-svg shape-svg-small-disc" src="/assets/abstract-shapes/Elements-geometric-shape-star-sparkle-wink.svg" alt="" /></div>
       <div class="section-label"><span>02</span><h2 id="experience-title">{text.experience}</h2></div>
       <div class="experience-list">
         {copy.experience.jobs.map((job) => (
