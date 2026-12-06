@@ -485,9 +485,9 @@ ul {
     margin-top: var(--space-4);
   }
   .shape-svg-disc {
-    top: 9%;
-    right: -3%;
-    width: 8rem;
+    top: 1.25rem;
+    right: 2rem;
+    width: 6rem;
     opacity: 0.75;
   }
   .shape-svg-wave {
@@ -503,7 +503,7 @@ ul {
     opacity: 0.16;
   }
   .shape-svg-diagonal {
-    right: 1rem;
+    right: 8rem;
     top: 1rem;
     width: 5rem;
   }
@@ -511,16 +511,20 @@ ul {
     display: none;
   }
   .shape-svg-pattern {
-    right: -2rem;
+    right: 1rem;
     top: 18%;
     width: 8rem;
     opacity: 0.06;
   }
   .shape-svg-semicircle {
-    right: -1rem;
+    right: 1rem;
     bottom: 2rem;
     width: 5rem;
     opacity: 0.1;
+  }
+  .shape-svg-small-disc {
+    top: 1rem;
+    width: 5rem;
   }
   .shape-svg-small-wave {
     left: 42%;
@@ -539,13 +543,15 @@ ul {
   }
   .experience-row {
     grid-template-columns: minmax(0, 1fr);
-    padding-right: 7rem;
+    padding-right: 0;
   }
   .experience-date {
-    top: var(--space-2);
-    max-width: 7rem;
-    font-size: 0.9rem;
+    position: static;
+    max-width: none;
+    margin: 0.25rem 0 0.8rem !important;
+    font-size: 0.85rem;
     line-height: 1.1;
+    text-align: left;
   }
   .project-shape {
     right: -1.5rem;
@@ -562,7 +568,11 @@ ul {
 }
 
 @media (max-width: 420px) {
-  .header-nav a:not(:last-child) {
+  .shape-svg-disc {
+    right: 2rem;
+    width: 4.5rem;
+  }
+  .header-nav a:nth-child(-n + 3) {
     display: none;
   }
   .skill-groups {
