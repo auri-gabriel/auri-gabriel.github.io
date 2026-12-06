@@ -30,7 +30,7 @@ const text = locale === 'en'
       <div class="intro-art" aria-hidden="true">
         <span class="shape shape-ring"></span>
         <span class="shape shape-semicircle"></span>
-        <span class="shape shape-arrow"></span>
+        <span class="shape shape-chevron"><i></i><i></i></span>
       </div>
       <p class="eyebrow">{copy.hero.greeting}</p>
       <h1 id="intro-title">{copy.hero.tagline}</h1>
@@ -45,6 +45,7 @@ const text = locale === 'en'
     </section>
 
     <section id="work" class="section page-shell" aria-labelledby="work-title">
+      <div class="section-art section-art-work" aria-hidden="true"><span class="shape shape-small-ring"></span></div>
       <div class="section-label"><span>01</span><h2 id="work-title">{text.work}</h2></div>
       <div class="project-list">
         {copy.projects.items.map((project, index) => (
@@ -65,6 +66,7 @@ const text = locale === 'en'
     </section>
 
     <section id="experience" class="section page-shell" aria-labelledby="experience-title">
+      <div class="section-art section-art-experience" aria-hidden="true"><span class="shape shape-small-semicircle"></span></div>
       <div class="section-label"><span>02</span><h2 id="experience-title">{text.experience}</h2></div>
       <div class="experience-list">
         {copy.experience.jobs.map((job) => (
@@ -79,6 +81,7 @@ const text = locale === 'en'
     </section>
 
     <section id="practice" class="section page-shell" aria-labelledby="practice-title">
+      <div class="section-art section-art-practice" aria-hidden="true"><span class="shape shape-small-chevron"><i></i><i></i></span></div>
       <div class="section-label"><span>03</span><h2 id="practice-title">{text.skills}</h2></div>
       <div class="skill-groups">
         {Array.from(new Map(skillItems.map((skill) => [skill.categoryKey, skill.category])).entries()).map(([categoryKey, category]) => (
