@@ -13,7 +13,7 @@
   --text: #171717;
   --muted: #666663;
   --rule: #c8c8c2;
-  --accent: #2457d6;
+  --accent: #0047ff;
   --max-width: 86rem;
   --gutter: clamp(1.25rem, 4vw, 4rem);
   --space-1: .5rem;
@@ -32,7 +32,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #151515; --surface: #222220; --text: #f1f1ed; --muted: #aaa9a4; --rule: #484844; --accent: #91adff; }
+  :root { --bg: #151515; --surface: #222220; --text: #f1f1ed; --muted: #aaa9a4; --rule: #484844; --accent: #82a6ff; }
 }
 
 * { box-sizing: border-box; }
