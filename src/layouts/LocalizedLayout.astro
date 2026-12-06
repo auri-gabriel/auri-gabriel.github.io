@@ -63,14 +63,15 @@ const person = {
       </nav>
     </footer>
     <script is:inline>
-      const themeSelect = document.querySelector('#theme-select');
-      if (themeSelect) {
+      const themeToggle = document.querySelector('#theme-toggle');
+      if (themeToggle) {
         const currentTheme = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        themeSelect.value = currentTheme;
-        themeSelect.addEventListener('change', (event) => {
-          const theme = event.target.value;
+        themeToggle.setAttribute('aria-pressed', String(currentTheme === 'dark'));
+        themeToggle.addEventListener('click', () => {
+          const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
           document.documentElement.dataset.theme = theme;
           localStorage.setItem('theme', theme);
+          themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
         });
       }
     </script>
