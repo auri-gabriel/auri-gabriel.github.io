@@ -61,8 +61,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 .intro-art { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .shape { position: absolute; display: block; }
 .shape-ring { top: 12%; right: 7%; width: clamp(6rem, 15vw, 13rem); aspect-ratio: 1; border: clamp(1rem, 2vw, 2rem) solid var(--accent); border-radius: 50%; opacity: .9; }
-.shape-block { right: 28%; bottom: 12%; width: clamp(3rem, 7vw, 6rem); aspect-ratio: 1; background: var(--text); transform: rotate(45deg); opacity: .08; }
-.shape-bar { right: -2%; bottom: 24%; width: clamp(9rem, 24vw, 22rem); height: clamp(.7rem, 1.5vw, 1.25rem); background: var(--accent); transform: rotate(-32deg); transform-origin: right center; opacity: .75; }
+.shape-semicircle { left: 42%; bottom: 10%; width: clamp(4rem, 9vw, 8rem); height: clamp(2rem, 4.5vw, 4rem); background: var(--text); border-radius: 999px 999px 0 0; opacity: .08; }
+.shape-arrow { right: 3%; bottom: 24%; width: clamp(7rem, 17vw, 16rem); height: 1px; background: var(--accent); transform: rotate(-28deg); transform-origin: right center; opacity: .8; }
+.shape-arrow::after { content: ''; position: absolute; right: 0; top: 50%; width: .8rem; height: .8rem; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); transform: translateY(-50%) rotate(45deg); }
 .eyebrow, .section-label, .project-meta, .experience-date, .status, .company { color: var(--muted); font-size: .8rem; letter-spacing: .02em; }
 .eyebrow { margin-bottom: var(--space-3); }
 .intro h1 { max-width: 10ch; font-size: clamp(3.5rem, 12vw, 10rem); line-height: .9; }
@@ -99,8 +100,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   .header-nav { justify-content: flex-end; gap: .5rem 1rem; }
   .intro-grid { grid-template-columns: 1fr; margin-top: var(--space-4); }
   .shape-ring { top: 9%; right: -4%; width: 7rem; border-width: 1rem; opacity: .7; }
-  .shape-bar { right: -14%; bottom: 18%; width: 13rem; }
-  .shape-block { right: 34%; bottom: 8%; }
+  .shape-arrow { right: -9%; bottom: 18%; width: 10rem; }
+  .shape-semicircle { left: 48%; bottom: 8%; }
   .project-row, .experience-row { grid-template-columns: 2rem minmax(0, 1fr); }
   .skill-groups { grid-template-columns: 1fr 1fr; gap: var(--space-3); }
   .site-footer { flex-direction: column; }
