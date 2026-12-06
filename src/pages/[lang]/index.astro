@@ -1,0 +1,85 @@
+---
+import LocalizedLayout from '../../layouts/LocalizedLayout.astro';
+import { getContent, getSkills, isLocale, locales, type Locale } from '../../data/content';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { lang: locale } }));
+}
+
+const requestedLocale = Astro.params.lang ?? 'en';
+const locale: Locale = isLocale(requestedLocale) ? requestedLocale : 'en';
+const copy = getContent(locale);
+const skillItems = getSkills(locale);
+const text = locale === 'en'
+  ? { work: 'Selected work', experience: 'Experience', skills: 'Practice', links: 'Links', open: 'Open project', current: 'Current' }
+  : { work: 'Projetos selecionados', experience: 'Experiência', skills: 'Prática', links: 'Links', open: 'Abrir projeto', current: 'Atual' };
+---
+<LocalizedLayout locale={locale}>
+  <header class="site-header page-shell">
+    <a class="wordmark" href={`/${locale}`} aria-label={locale === 'en' ? 'Auri Gabriel home' : 'Página inicial de Auri Gabriel'}>AG<span aria-hidden="true">.</span></a>
+    <nav class="header-nav" aria-label={locale === 'en' ? 'Primary navigation' : 'Navegação principal'}>
+      <a href="#work">{text.work}</a>
+      <a href="#experience">{text.experience}</a>
+      <a href="#practice">{text.skills}</a>
+      <a href={locale === 'en' ? '/pt' : '/en'} lang={locale === 'en' ? 'pt' : 'en'}>{locale === 'en' ? 'PT' : 'EN'}</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="intro page-shell" aria-labelledby="intro-title">
+      <p class="eyebrow">{copy.hero.greeting}</p>
+      <h1 id="intro-title">{copy.hero.tagline}</h1>
+      <div class="intro-grid">
+        <p class="intro-lede">{copy.hero.description}. {locale === 'en' ? 'I build and maintain software where commerce, systems, and people meet.' : 'Construo e mantenho software onde comércio, sistemas e pessoas se encontram.'}</p>
+        <div class="intro-links" aria-label={text.links}>
+          <a href="https://github.com/auri-gabriel">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://linkedin.com/in/auri-gabriel">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="https://mastodon.social/@auri_gabriel">Mastodon <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section page-shell" aria-labelledby="work-title">
+      <div class="section-label"><span>01</span><h2 id="work-title">{text.work}</h2></div>
+      <div class="project-list">
+        {copy.projects.items.map((project, index) => (
+          <article class="project-row">
+            <p class="index">{String(index + 1).padStart(2, '0')}</p>
+            <div class="project-body">
+              <div class="project-heading"><h3>{project.title}</h3>{project.isLearningProject && <span class="status">{locale === 'en' ? 'Learning project' : 'Projeto de aprendizado'}</span>}</div>
+              <p>{project.description}</p>
+              <p class="project-meta">{project.technologies.join(' · ')}</p>
+              <div class="project-links">
+                {project.githubUrl && <a href={project.githubUrl}>{locale === 'en' ? 'GitHub' : 'GitHub'} <span aria-hidden="true">↗</span></a>}
+                {project.liveUrl && <a href={project.liveUrl}>{text.open} <span aria-hidden="true">↗</span></a>}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="experience" class="section page-shell" aria-labelledby="experience-title">
+      <div class="section-label"><span>02</span><h2 id="experience-title">{text.experience}</h2></div>
+      <div class="experience-list">
+        {copy.experience.jobs.map((job) => (
+          <article class="experience-row">
+            <p class="experience-date">{job.duration}</p>
+            <div><h3>{job.title}</h3><p class="company">{job.company}</p><p>{job.summary}</p>
+              {job.clients?.map((client) => <div class="client"><p class="project-meta">{copy.experience.clientsLabel} {client.name} · {client.duration}</p><p>{client.summary}</p></div>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="practice" class="section page-shell" aria-labelledby="practice-title">
+      <div class="section-label"><span>03</span><h2 id="practice-title">{text.skills}</h2></div>
+      <div class="skill-groups">
+        {Array.from(new Map(skillItems.map((skill) => [skill.categoryKey, skill.category])).entries()).map(([categoryKey, category]) => (
+          <div class="skill-group"><h3>{category}</h3><ul>{skillItems.filter((skill) => skill.categoryKey === categoryKey).map((skill) => <li>{skill.name}</li>)}</ul></div>
+        ))}
+      </div>
+    </section>
+  </main>
+</LocalizedLayout>
