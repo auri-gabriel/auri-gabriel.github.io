@@ -7,7 +7,7 @@
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #f5f5f2;
   --surface: #ecece8;
   --text: #171717;
@@ -34,7 +34,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --bg: #151515;
     --surface: #222220;
     --text: #f1f1ed;
@@ -42,6 +42,20 @@
     --rule: #484844;
     --accent: #82a6ff;
   }
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #151515;
+  --surface: #222220;
+  --text: #f1f1ed;
+  --muted: #aaa9a4;
+  --rule: #484844;
+  --accent: #82a6ff;
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
 }
 
 * {
@@ -138,6 +152,59 @@ ul {
   color: var(--accent);
   font-weight: 600;
 }
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0;
+  color: var(--muted);
+  font: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.theme-toggle-icon {
+  font-size: 0.85rem;
+  line-height: 1;
+}
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.theme-toggle-track {
+  position: relative;
+  display: block;
+  width: 2.25rem;
+  height: 1.2rem;
+  background: var(--rule);
+  border: 1px solid var(--muted);
+  border-radius: 999px;
+}
+.theme-toggle-thumb {
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  background: var(--bg);
+  border-radius: 50%;
+  transition: transform 160ms ease, background 160ms ease;
+}
+.theme-toggle[aria-pressed='true'] .theme-toggle-thumb {
+  background: var(--accent);
+  transform: translateX(1rem);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
 .intro {
   position: relative;
@@ -181,8 +248,8 @@ ul {
   opacity: 0.22;
 }
 .shape-svg-diagonal {
-  right: -1%;
-  top: 0;
+  right: 2rem;
+  top: 2rem;
   width: clamp(5rem, 12vw, 10rem);
   opacity: 0.13;
   transform: rotate(180deg);
@@ -265,8 +332,8 @@ ul {
   opacity: 0.7;
 }
 .shape-svg-small-diagonal {
-  right: 0;
-  bottom: 0;
+  right: 2rem;
+  bottom: 2rem;
   width: 6rem;
   opacity: 0.12;
 }
@@ -296,6 +363,10 @@ ul {
   gap: 1rem;
   padding-block: var(--space-3);
   border-top: 1px solid var(--rule);
+}
+.experience-row {
+  grid-template-columns: minmax(0, 1fr);
+  padding-right: clamp(10rem, 22vw, 18rem);
 }
 .project-row .index {
   color: var(--muted);
@@ -346,7 +417,16 @@ ul {
   margin-top: 1.25rem;
 }
 .experience-date {
+  position: absolute;
+  top: var(--space-3);
+  right: 0;
+  max-width: 18rem;
+  margin: 0;
   font-variant-numeric: tabular-nums;
+  font-size: clamp(1.15rem, 2.3vw, 2rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-align: right;
 }
 .company {
   margin-top: 0.2rem !important;
@@ -405,9 +485,9 @@ ul {
     margin-top: var(--space-4);
   }
   .shape-svg-disc {
-    top: 9%;
-    right: -3%;
-    width: 8rem;
+    top: 1.25rem;
+    right: 2rem;
+    width: 6rem;
     opacity: 0.75;
   }
   .shape-svg-wave {
@@ -423,22 +503,28 @@ ul {
     opacity: 0.16;
   }
   .shape-svg-diagonal {
+    right: 8rem;
+    top: 1rem;
     width: 5rem;
   }
   .shape-svg-small-grid {
     display: none;
   }
   .shape-svg-pattern {
-    right: -2rem;
+    right: 1rem;
     top: 18%;
     width: 8rem;
     opacity: 0.06;
   }
   .shape-svg-semicircle {
-    right: -1rem;
+    right: 1rem;
     bottom: 2rem;
     width: 5rem;
     opacity: 0.1;
+  }
+  .shape-svg-small-disc {
+    top: 1rem;
+    width: 5rem;
   }
   .shape-svg-small-wave {
     left: 42%;
@@ -446,9 +532,26 @@ ul {
     width: 7rem;
     opacity: 0.08;
   }
+  .shape-svg-small-diagonal {
+    right: 1rem;
+    bottom: 1rem;
+    width: 5rem;
+  }
   .project-row,
   .experience-row {
     grid-template-columns: 2rem minmax(0, 1fr);
+  }
+  .experience-row {
+    grid-template-columns: minmax(0, 1fr);
+    padding-right: 0;
+  }
+  .experience-date {
+    position: static;
+    max-width: none;
+    margin: 0.25rem 0 0.8rem !important;
+    font-size: 0.85rem;
+    line-height: 1.1;
+    text-align: left;
   }
   .project-shape {
     right: -1.5rem;
@@ -465,7 +568,11 @@ ul {
 }
 
 @media (max-width: 420px) {
-  .header-nav a:not(:last-child) {
+  .shape-svg-disc {
+    right: 2rem;
+    width: 4.5rem;
+  }
+  .header-nav a:nth-child(-n + 3) {
     display: none;
   }
   .skill-groups {

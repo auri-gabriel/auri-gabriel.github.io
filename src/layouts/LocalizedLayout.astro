@@ -33,6 +33,12 @@ const person = {
     <link rel="alternate" hreflang="x-default" href={`${site.url}/en`} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/logo192.png" />
+    <script is:inline>
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    </script>
     <meta property="og:title" content={seo.title} />
     <meta property="og:description" content={seo.description} />
     <meta property="og:type" content="website" />
@@ -56,5 +62,18 @@ const person = {
         <a href="https://mastodon.social/@auri_gabriel" rel="me">Mastodon</a>
       </nav>
     </footer>
+    <script is:inline>
+      const themeToggle = document.querySelector('#theme-toggle');
+      if (themeToggle) {
+        const currentTheme = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        themeToggle.setAttribute('aria-pressed', String(currentTheme === 'dark'));
+        themeToggle.addEventListener('click', () => {
+          const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = theme;
+          localStorage.setItem('theme', theme);
+          themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
+        });
+      }
+    </script>
   </body>
 </html>
