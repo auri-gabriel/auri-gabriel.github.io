@@ -49,6 +49,19 @@
         "title": "Projetos",
         "items": [
             {
+                "title": "Imovato",
+                "description": "Aplicação web para aluguel e venda de imóveis.",
+                "technologies": [
+                    "Java",
+                    "Spring Boot",
+                    "MySQL",
+                    "Netflix Eureka",
+                    "RabbitMQ"
+                ],
+                "githubUrl": "https://github.com/Imovato",
+                "isLearningProject": false
+            },
+            {
                 "title": "Ferramenta de Framework Semiótico",
                 "description": "Uma ferramenta web participativa que implementa o Framework da Escada Semiótica proposto por Ronald Stamper, integrado com as Camadas de Engenharia de Software de Pressman. Esta ferramenta facilita o desenvolvimento de software educacional através de modelagem semiótica estruturada e abordagens de design participativo.",
                 "technologies": [

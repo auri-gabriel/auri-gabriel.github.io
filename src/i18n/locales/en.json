@@ -49,6 +49,19 @@
         "title": "Projects",
         "items": [
             {
+                "title": "Imovato",
+                "description": "A web application for renting and selling properties.",
+                "technologies": [
+                    "Java",
+                    "Spring Boot",
+                    "MySQL",
+                    "Netflix Eureka",
+                    "RabbitMQ"
+                ],
+                "githubUrl": "https://github.com/Imovato",
+                "isLearningProject": false
+            },
+            {
                 "title": "Semiotic Framework Tool",
                 "description": "A web-based participatory framework tool that implements the Semiotic Ladder framework proposed by Ronald Stamper, integrated with Pressman's Software Engineering Layers. This tool facilitates the development of educational software through structured semiotic modeling and participatory design approaches.",
                 "technologies": [
