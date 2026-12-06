@@ -49,7 +49,7 @@ const text = locale === 'en'
       <div class="section-label"><span>01</span><h2 id="work-title">{text.work}</h2></div>
       <div class="project-list">
         {copy.projects.items.map((project, index) => (
-          <article class="project-row">
+          <article class="project-row" tabindex="0">
             <p class="index">{String(index + 1).padStart(2, '0')}</p>
             <div class="project-body">
               <div class="project-heading"><h3>{project.title}</h3>{project.isLearningProject && <span class="status">{locale === 'en' ? 'Learning project' : 'Projeto de aprendizado'}</span>}</div>
@@ -70,7 +70,7 @@ const text = locale === 'en'
       <div class="section-label"><span>02</span><h2 id="experience-title">{text.experience}</h2></div>
       <div class="experience-list">
         {copy.experience.jobs.map((job) => (
-          <article class="experience-row">
+          <article class="experience-row" tabindex="0">
             <p class="experience-date">{job.duration}</p>
             <div><h3>{job.title}</h3><p class="company">{job.company}</p><p>{job.summary}</p></div>
           </article>
