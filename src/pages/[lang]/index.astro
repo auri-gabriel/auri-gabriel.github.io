@@ -28,9 +28,9 @@ const text = locale === 'en'
   <main id="main">
     <section class="intro page-shell" aria-labelledby="intro-title">
       <div class="intro-art" aria-hidden="true">
-        <span class="shape shape-disc-large"></span>
-        <span class="shape shape-semicircle"></span>
-        <span class="shape shape-chevron"><i></i><i></i></span>
+        <svg class="shape-svg shape-svg-disc" viewBox="1388 12655 167 167"><path d="M1554.84 12738.5C1554.84 12784.5 1517.53 12821.8 1471.51 12821.8C1425.49 12821.8 1388.18 12784.5 1388.18 12738.5C1388.18 12692.5 1425.49 12655.1 1471.51 12655.1C1517.53 12655.1 1554.84 12692.5 1554.84 12738.5Z" fill="currentColor" /></svg>
+        <svg class="shape-svg shape-svg-semicircle" viewBox="1309 12321 80 167"><path d="M1309.48 12488.4C1353.35 12485.9 1388.18 12449.6 1388.18 12405.1C1388.18 12360.7 1353.35 12324.3 1309.48 12321.9V12488.4Z" fill="currentColor" /></svg>
+        <svg class="shape-svg shape-svg-wave" viewBox="509 12357 501 100"><path d="M509.482 12381.1V12357.7L634.514 12432.7L759.412 12357.7L884.448 12432.7L1009.48 12357.7L1009.48 12381.1L884.448 12456L759.417 12381.1L634.519 12456L509.482 12381.1Z" fill="currentColor" /></svg>
         <span class="shape shape-grid"></span>
         <span class="shape shape-disc"></span>
         <span class="shape shape-diagonal"></span>
@@ -48,7 +48,7 @@ const text = locale === 'en'
     </section>
 
     <section id="work" class="section page-shell" aria-labelledby="work-title">
-      <div class="section-art section-art-work" aria-hidden="true"><span class="shape shape-small-ring"></span><span class="shape shape-small-grid"></span></div>
+      <div class="section-art section-art-work" aria-hidden="true"><svg class="shape-svg shape-svg-small-disc" viewBox="1388 12488 167 167"><path d="M1554.84 12571.8C1554.84 12617.8 1517.53 12655.1 1471.51 12655.1C1425.49 12655.1 1388.18 12617.8 1388.18 12571.8C1388.18 12525.8 1425.49 12488.5 1471.51 12488.5C1517.53 12488.5 1554.84 12525.8 1554.84 12571.8Z" fill="currentColor" /></svg><span class="shape shape-small-grid"></span></div>
       <div class="section-label"><span>01</span><h2 id="work-title">{text.work}</h2></div>
       <div class="project-list">
         {copy.projects.items.map((project, index) => (
@@ -69,7 +69,7 @@ const text = locale === 'en'
     </section>
 
     <section id="experience" class="section page-shell" aria-labelledby="experience-title">
-      <div class="section-art section-art-experience" aria-hidden="true"><span class="shape shape-small-semicircle"></span><span class="shape shape-small-disc"></span></div>
+      <div class="section-art section-art-experience" aria-hidden="true"><svg class="shape-svg shape-svg-small-semicircle" viewBox="1309 12655 80 167"><path d="M1309.48 12655V12488.6C1353.35 12491 1388.18 12527.3 1388.18 12571.8C1388.18 12616.3 1353.35 12652.6 1309.48 12655Z" fill="currentColor" /></svg></div>
       <div class="section-label"><span>02</span><h2 id="experience-title">{text.experience}</h2></div>
       <div class="experience-list">
         {copy.experience.jobs.map((job) => (
@@ -82,7 +82,7 @@ const text = locale === 'en'
     </section>
 
     <section id="practice" class="section page-shell" aria-labelledby="practice-title">
-      <div class="section-art section-art-practice" aria-hidden="true"><span class="shape shape-small-chevron"><i></i><i></i></span><span class="shape shape-small-diagonal"></span></div>
+      <div class="section-art section-art-practice" aria-hidden="true"><svg class="shape-svg shape-svg-small-wave" viewBox="509 12357 501 100"><path d="M509.482 12381.1V12357.7L634.514 12432.7L759.412 12357.7L884.448 12432.7L1009.48 12357.7L1009.48 12381.1L884.448 12456L759.417 12381.1L634.519 12456L509.482 12381.1Z" fill="currentColor" /></svg><span class="shape shape-small-diagonal"></span></div>
       <div class="section-label"><span>03</span><h2 id="practice-title">{text.skills}</h2></div>
       <div class="skill-groups">
         {Array.from(new Map(skillItems.map((skill) => [skill.categoryKey, skill.category])).entries()).map(([categoryKey, category]) => (
