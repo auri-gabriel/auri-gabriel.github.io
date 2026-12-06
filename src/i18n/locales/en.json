@@ -32,6 +32,17 @@
         ],
         "clientsLabel": "Clients:"
     },
+    "education": {
+        "title": "Education",
+        "items": [
+            {
+                "institution": "Federal University of Pampa (UNIPAMPA)",
+                "degree": "Bachelor of Software Engineering",
+                "duration": "2019 - 2026",
+                "location": "Alegrete, RS"
+            }
+        ]
+    },
     "footer": {
         "copyright": "© {{year}} <1>Auri Gabriel</1>. All Rights Reserved.",
         "socialLinks": {

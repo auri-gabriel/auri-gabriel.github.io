@@ -325,6 +325,13 @@ ul {
   opacity: 0.1;
   transform: rotate(8deg);
 }
+.shape-svg-education {
+  right: 5%;
+  top: 24%;
+  width: clamp(7rem, 14vw, 12rem);
+  opacity: 0.08;
+  transform: rotate(-8deg);
+}
 .shape-svg-small-disc {
   right: 19%;
   top: 2rem;
@@ -428,6 +435,35 @@ ul {
   letter-spacing: -0.05em;
   text-align: right;
 }
+.education-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: var(--space-3);
+  padding-right: clamp(10rem, 22vw, 18rem);
+  border-top: 1px solid var(--rule);
+}
+.education-row h3 {
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+}
+.education-degree {
+  margin-top: 0.35rem;
+  color: var(--text);
+}
+.education-location {
+  margin-top: 0.25rem;
+  color: var(--muted);
+}
+.education-date {
+  position: absolute;
+  top: var(--space-3);
+  right: 0;
+  color: var(--muted);
+  font-size: clamp(1.15rem, 2.3vw, 2rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-align: right;
+}
 .company {
   margin-top: 0.2rem !important;
   color: var(--text) !important;
@@ -522,6 +558,11 @@ ul {
     width: 5rem;
     opacity: 0.1;
   }
+  .shape-svg-education {
+    right: 1rem;
+    top: 30%;
+    width: 5rem;
+  }
   .shape-svg-small-disc {
     top: 1rem;
     width: 5rem;
@@ -553,6 +594,15 @@ ul {
     line-height: 1.1;
     text-align: left;
   }
+  .education-row {
+    padding-right: 0;
+  }
+  .education-date {
+    position: static;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    text-align: left;
+  }
   .project-shape {
     right: -1.5rem;
     width: 7rem;
@@ -572,7 +622,7 @@ ul {
     right: 2rem;
     width: 4.5rem;
   }
-  .header-nav a:nth-child(-n + 3) {
+  .header-nav a:nth-child(-n + 4) {
     display: none;
   }
   .skill-groups {

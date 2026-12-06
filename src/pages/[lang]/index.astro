@@ -11,8 +11,8 @@ const locale: Locale = isLocale(requestedLocale) ? requestedLocale : 'en';
 const copy = getContent(locale);
 const skillItems = getSkills(locale);
 const text = locale === 'en'
-  ? { work: 'Selected work', experience: 'Experience', skills: 'Practice', links: 'Links', open: 'Open project', current: 'Current' }
-  : { work: 'Projetos selecionados', experience: 'Experiência', skills: 'Prática', links: 'Links', open: 'Abrir projeto', current: 'Atual' };
+  ? { work: 'Selected work', experience: 'Experience', education: 'Education', skills: 'Practice', links: 'Links', open: 'Open project', current: 'Current' }
+  : { work: 'Projetos selecionados', experience: 'Experiência', education: 'Educação', skills: 'Prática', links: 'Links', open: 'Abrir projeto', current: 'Atual' };
 ---
 <LocalizedLayout locale={locale}>
   <header class="site-header page-shell">
@@ -20,6 +20,7 @@ const text = locale === 'en'
     <nav class="header-nav" aria-label={locale === 'en' ? 'Primary navigation' : 'Navegação principal'}>
       <a href="#work">{text.work}</a>
       <a href="#experience">{text.experience}</a>
+      <a href="#education">{text.education}</a>
       <a href="#practice">{text.skills}</a>
       <a href={locale === 'en' ? '/pt' : '/en'} lang={locale === 'en' ? 'pt' : 'en'}>{locale === 'en' ? 'PT' : 'EN'}</a>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label={locale === 'en' ? 'Switch theme' : 'Alternar tema'}>
@@ -84,9 +85,22 @@ const text = locale === 'en'
       </div>
     </section>
 
+    <section id="education" class="section page-shell" aria-labelledby="education-title">
+      <div class="section-art section-art-education" aria-hidden="true"><img class="shape-svg shape-svg-education" src="/assets/abstract-shapes/Elements-geometric-shape-square-corner.svg" alt="" /></div>
+      <div class="section-label"><span>03</span><h2 id="education-title">{text.education}</h2></div>
+      <div class="education-list">
+        {copy.education.items.map((item) => (
+          <article class="education-row">
+            <div><h3>{item.institution}</h3><p class="education-degree">{item.degree}</p><p class="education-location">{item.location}</p></div>
+            <p class="education-date">{item.duration}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
     <section id="practice" class="section page-shell" aria-labelledby="practice-title">
       <div class="section-art section-art-practice" aria-hidden="true"><img class="shape-svg shape-svg-small-wave" src="/assets/abstract-shapes/Elements-geometric-line-curly.svg" alt="" /><img class="shape-svg shape-svg-small-diagonal" src="/assets/abstract-shapes/Elements-geometric-shape-triangle-diamond.svg" alt="" /></div>
-      <div class="section-label"><span>03</span><h2 id="practice-title">{text.skills}</h2></div>
+      <div class="section-label"><span>04</span><h2 id="practice-title">{text.skills}</h2></div>
       <div class="skill-groups">
         {Array.from(new Map(skillItems.map((skill) => [skill.categoryKey, skill.category])).entries()).map(([categoryKey, category]) => (
           <div class="skill-group"><h3>{category}</h3><ul>{skillItems.filter((skill) => skill.categoryKey === categoryKey).map((skill) => <li>{skill.name}</li>)}</ul></div>
