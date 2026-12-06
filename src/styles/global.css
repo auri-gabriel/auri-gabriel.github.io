@@ -224,8 +224,8 @@ ul {
   opacity: 0.22;
 }
 .shape-svg-diagonal {
-  right: -1%;
-  top: 0;
+  right: 2rem;
+  top: 2rem;
   width: clamp(5rem, 12vw, 10rem);
   opacity: 0.13;
   transform: rotate(180deg);
@@ -308,8 +308,8 @@ ul {
   opacity: 0.7;
 }
 .shape-svg-small-diagonal {
-  right: 0;
-  bottom: 0;
+  right: 2rem;
+  bottom: 2rem;
   width: 6rem;
   opacity: 0.12;
 }
@@ -479,6 +479,8 @@ ul {
     opacity: 0.16;
   }
   .shape-svg-diagonal {
+    right: 1rem;
+    top: 1rem;
     width: 5rem;
   }
   .shape-svg-small-grid {
@@ -501,6 +503,11 @@ ul {
     top: 30%;
     width: 7rem;
     opacity: 0.08;
+  }
+  .shape-svg-small-diagonal {
+    right: 1rem;
+    bottom: 1rem;
+    width: 5rem;
   }
   .project-row,
   .experience-row {
